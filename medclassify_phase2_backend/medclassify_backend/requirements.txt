@@ -1,0 +1,15 @@
+# API
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+pydantic>=2.9,<3
+sqlalchemy>=2.0.30,<2.2
+psycopg[binary]>=3.2,<4
+# engine
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+pdfplumber>=0.11          # only needed to rebuild data from PDFs
+# optional extras (uncomment to enable)
+# shap>=0.45              # SHAP library instead of the exact closed form
+# sentence-transformers>=3.0   # dense retrieval
+# anthropic>=0.40         # LLM-drafted narrative

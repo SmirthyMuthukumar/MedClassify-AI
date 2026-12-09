@@ -1,0 +1,3098 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "MedClassify AI API",
+  "description": "\nExplainable, version-aware hybrid decision support for CDSCO medical device risk classification\n(Medical Devices Rules, 2017).\n\n**Flow:** `GET /api/form-spec` \u2192 `POST /api/assessments` \u2192 answer `GET /api/assessments/{id}/questions`\nvia `POST /api/assessments/{id}/reassess` \u2192 `POST /api/assessments/{id}/reviews`.\n\nDecision support only. This assessment is not a regulatory determination. A qualified regulatory professional must review every proposal, and the legal applicability and authenticity of each source document must be verified independently before use in any submission.\n",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/health": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Health Api Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/meta": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Engine version, corpus summary and server capabilities",
+    "operationId": "meta_api_meta_get",
+    "parameters": [
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Meta Api Meta Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/form-spec": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Sections and questions for the device-information form",
+    "operationId": "get_form_spec_api_form_spec_get",
+    "parameters": [
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Get Form Spec Api Form Spec Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/schema/assessment-request": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "JSON schema of the assessment request",
+    "operationId": "get_schema_api_schema_assessment_request_get",
+    "parameters": [
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Get Schema Api Schema Assessment Request Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/rules": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "All First Schedule rules encoded in the engine",
+    "operationId": "rules_api_rules_get",
+    "parameters": [
+     {
+      "name": "part",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^(I|II)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Part"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Rules Api Rules Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/rules/{rule_id}": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "One rule with its cited provision text in both MDR versions",
+    "operationId": "rule_api_rules__rule_id__get",
+    "parameters": [
+     {
+      "name": "rule_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Rule Id"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Rule Api Rules  Rule Id  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/catalogue/search": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Search the official classification lists",
+    "operationId": "catalogue_search_api_catalogue_search_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 2,
+       "title": "Q"
+      }
+     },
+     {
+      "name": "purpose",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Purpose"
+      }
+     },
+     {
+      "name": "k",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 50,
+       "minimum": 1,
+       "default": 10,
+       "title": "K"
+      }
+     },
+     {
+      "name": "risk_class",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^(A|B|C|D|NA)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Risk Class"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Catalogue Search Api Catalogue Search Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/catalogue/{entry_id}": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "One catalogue entry, plus other entries for the same device name",
+    "operationId": "catalogue_entry_api_catalogue__entry_id__get",
+    "parameters": [
+     {
+      "name": "entry_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Entry Id"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Catalogue Entry Api Catalogue  Entry Id  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/evidence/search": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Retrieve cited passages from the regulatory corpus",
+    "operationId": "evidence_api_evidence_search_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 3,
+       "title": "Q"
+      }
+     },
+     {
+      "name": "k",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 30,
+       "minimum": 1,
+       "default": 8,
+       "title": "K"
+      }
+     },
+     {
+      "name": "doc_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "rules | amendment | guidance | notification",
+       "title": "Doc Type"
+      },
+      "description": "rules | amendment | guidance | notification"
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Evidence Api Evidence Search Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/conflicts": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Devices listed with more than one class across or within lists",
+    "operationId": "conflicts_api_conflicts_get",
+    "parameters": [
+     {
+      "name": "conflict_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^(cross-list|intra-list)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Conflict Type"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 100,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Conflicts Api Conflicts Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/documents": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Source registry with version dates and their provenance",
+    "operationId": "documents_api_documents_get",
+    "parameters": [
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Documents Api Documents Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/amendments": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Amendment notifications and the provisions they touch",
+    "operationId": "amendments_api_amendments_get",
+    "parameters": [
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Amendments Api Amendments Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/first-schedule/diff": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Clause-level comparison of the 2017 and 2022 First Schedule texts",
+    "operationId": "schedule_diff_api_first_schedule_diff_get",
+    "parameters": [
+     {
+      "name": "changed_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Changed Only"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Schedule Diff Api First Schedule Diff Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/coverage": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Declared vs parsed device counts per list category",
+    "operationId": "coverage_api_coverage_get",
+    "parameters": [
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Coverage Api Coverage Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments/preview": {
+   "post": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Run an assessment without saving it (live form preview)",
+    "operationId": "preview_api_assessments_preview_post",
+    "parameters": [
+     {
+      "name": "use_catalogue",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": true,
+       "title": "Use Catalogue"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AssessmentRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Preview Api Assessments Preview Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments": {
+   "post": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Assess a device and save the report",
+    "operationId": "create_api_assessments_post",
+    "parameters": [
+     {
+      "name": "use_catalogue",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": true,
+       "title": "Use Catalogue"
+      }
+     },
+     {
+      "name": "narrative_llm",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Narrative Llm"
+      }
+     },
+     {
+      "name": "created_by",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 120
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Created By"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AssessmentRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AssessmentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "List assessments (newest first)",
+    "operationId": "list__api_assessments_get",
+    "parameters": [
+     {
+      "name": "decision_status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Decision Status"
+      }
+     },
+     {
+      "name": "review_status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Review Status"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Search device name",
+       "title": "Q"
+      },
+      "description": "Search device name"
+     },
+     {
+      "name": "latest_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "description": "Hide revisions that were superseded by a re-assessment",
+       "default": true,
+       "title": "Latest Only"
+      },
+      "description": "Hide revisions that were superseded by a re-assessment"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments/{aid}": {
+   "get": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Get",
+    "operationId": "get_api_assessments__aid__get",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AssessmentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments/{aid}/report.md": {
+   "get": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Report as Markdown",
+    "operationId": "report_md_api_assessments__aid__report_md_get",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments/{aid}/questions": {
+   "get": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Open questions that would resolve pending rules",
+    "operationId": "questions_api_assessments__aid__questions_get",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Questions Api Assessments  Aid  Questions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments/{aid}/reassess": {
+   "post": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Answer open questions / correct facts and re-run; creates a new revision linked to the parent",
+    "operationId": "reassess_api_assessments__aid__reassess_post",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     },
+     {
+      "name": "use_catalogue",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": true,
+       "title": "Use Catalogue"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReassessRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AssessmentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments/{aid}/history": {
+   "get": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "All revisions of this assessment",
+    "operationId": "history_api_assessments__aid__history_get",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AssessmentSummary"
+         },
+         "title": "Response History Api Assessments  Aid  History Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments/{aid}/reviews": {
+   "post": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Record the qualified reviewer's decision",
+    "operationId": "review_api_assessments__aid__reviews_post",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReviewOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assessments/{aid}/audit": {
+   "get": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Audit trail for an assessment",
+    "operationId": "audit_api_assessments__aid__audit_get",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     },
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Audit Api Assessments  Aid  Audit Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/stats": {
+   "get": {
+    "tags": [
+     "assessments"
+    ],
+    "summary": "Counts by decision and review status; reviewer agreement with proposals",
+    "operationId": "get_stats_api_stats_get",
+    "parameters": [
+     {
+      "name": "x-api-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Get Stats Api Stats Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AssessmentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "parent_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Id"
+     },
+     "revision": {
+      "type": "integer",
+      "title": "Revision"
+     },
+     "device_name": {
+      "type": "string",
+      "title": "Device Name"
+     },
+     "decision_status": {
+      "type": "string",
+      "title": "Decision Status"
+     },
+     "proposed_class": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proposed Class"
+     },
+     "confidence": {
+      "type": "number",
+      "title": "Confidence"
+     },
+     "review_status": {
+      "type": "string",
+      "title": "Review Status"
+     },
+     "final_class": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Final Class"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "engine_version": {
+      "type": "string",
+      "title": "Engine Version"
+     },
+     "policy": {
+      "type": "string",
+      "title": "Policy"
+     },
+     "request": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Request"
+     },
+     "report": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Report"
+     },
+     "reviews": {
+      "items": {
+       "$ref": "#/components/schemas/ReviewOut"
+      },
+      "type": "array",
+      "title": "Reviews",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "parent_id",
+     "revision",
+     "device_name",
+     "decision_status",
+     "proposed_class",
+     "confidence",
+     "review_status",
+     "final_class",
+     "created_at",
+     "engine_version",
+     "policy",
+     "request",
+     "report"
+    ],
+    "title": "AssessmentOut"
+   },
+   "AssessmentRequest": {
+    "properties": {
+     "device_name": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 2,
+      "title": "Device Name",
+      "description": "Device name as stated by the manufacturer"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 5000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "intended_purpose": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 5000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Intended Purpose"
+     },
+     "duration_minutes": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Minutes",
+      "description": "Intended continuous use in minutes"
+     },
+     "power_source": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "none",
+         "battery",
+         "mains",
+         "other"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Power Source"
+     },
+     "body_contact": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Body Contact"
+     },
+     "sterile": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sterile"
+     },
+     "measuring_function": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Measuring Function"
+     },
+     "infer_from_text": {
+      "type": "boolean",
+      "title": "Infer From Text",
+      "description": "Suggest unknown facts from the text (always flagged as inferred)",
+      "default": true
+     },
+     "is_ivd": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Ivd"
+     },
+     "invasiveness": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "non_invasive",
+         "body_orifice",
+         "surgically_invasive",
+         "implantable"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invasiveness"
+     },
+     "duration": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "transient",
+         "short_term",
+         "long_term"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration"
+     },
+     "active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Active"
+     },
+     "active_type": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "therapeutic",
+         "diagnostic",
+         "other"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Active Type"
+     },
+     "contact": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "none",
+         "intact_skin",
+         "injured_skin",
+         "mucous_membrane",
+         "internal"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact"
+     },
+     "wound_depth": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "not_breached_dermis",
+         "breached_dermis_primary_intention",
+         "breached_dermis_secondary_intention"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Depth"
+     },
+     "connected_active_class": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "none",
+         "A",
+         "B",
+         "C",
+         "D"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Connected Active Class"
+     },
+     "wound_barrier_compression_absorption_only": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Barrier Compression Absorption Only",
+      "description": "Is it used only as a mechanical barrier, for compression or absorption of exudates?"
+     },
+     "wound_microenvironment": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Microenvironment",
+      "description": "Is it principally intended to manage the micro-environment of a wound?"
+     },
+     "channels_or_stores_for_infusion": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Channels Or Stores For Infusion",
+      "description": "Does it channel or store liquids, gases or tissues for eventual infusion/administration into the body?"
+     },
+     "channels_blood_or_stores_organs": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Channels Blood Or Stores Organs",
+      "description": "Does it channel blood, or store/channel other body liquids, organs or tissues?"
+     },
+     "is_blood_bag": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Blood Bag",
+      "description": "Is it a blood bag (without medicinal product)?"
+     },
+     "modifies_body_liquid_composition": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modifies Body Liquid Composition",
+      "description": "Does it modify the biological/chemical composition of blood, body liquids or infusion liquids?"
+     },
+     "modification_by_filtration_centrifuge_gas_heat": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modification By Filtration Centrifuge Gas Heat",
+      "description": "Is that modification only by filtration, centrifuging, or exchange of gas or heat?"
+     },
+     "eye_surface_use": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Eye Surface Use",
+      "description": "Is it used on the external surface of the eyeball?"
+     },
+     "absorbed_by_mucosa": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Absorbed By Mucosa",
+      "description": "Is it liable to be absorbed by the mucous membrane?"
+     },
+     "oral_ear_nasal_cavity_only": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Oral Ear Nasal Cavity Only",
+      "description": "Is it used only in the oral cavity up to the pharynx, ear canal up to the eardrum, or nasal cavity?"
+     },
+     "reusable_surgical_instrument": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reusable Surgical Instrument",
+      "description": "Is it a reusable surgical instrument?"
+     },
+     "supplies_ionising_radiation": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Supplies Ionising Radiation",
+      "description": "Does it supply energy in the form of ionising radiation?"
+     },
+     "biological_effect_or_absorbed": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Biological Effect Or Absorbed",
+      "description": "Is it intended to have a biological effect or be wholly/mainly absorbed by the body?"
+     },
+     "administers_medicinal_product": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Administers Medicinal Product",
+      "description": "Is it intended for the administration of a medicinal product?"
+     },
+     "medicinal_delivery_potentially_hazardous": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Medicinal Delivery Potentially Hazardous",
+      "description": "Is that administration done in a potentially hazardous manner?"
+     },
+     "cns_or_central_circulatory_contact": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cns Or Central Circulatory Contact",
+      "description": "Is it in direct contact with the heart, central circulatory system or central nervous system?"
+     },
+     "chemical_change_in_body": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chemical Change In Body",
+      "description": "Is it intended to undergo chemical change in the body?"
+     },
+     "placed_in_teeth": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Placed In Teeth",
+      "description": "Is it intended to be placed in the teeth?"
+     },
+     "life_supporting": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Life Supporting",
+      "description": "Is it life-supporting or life-sustaining?"
+     },
+     "breast_implant": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Breast Implant",
+      "description": "Is it a breast implant?"
+     },
+     "energy_exchange_with_body": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Energy Exchange With Body",
+      "description": "Does it administer or exchange energy with the human body (therapeutic)?"
+     },
+     "energy_potentially_hazardous": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Energy Potentially Hazardous",
+      "description": "Is the energy delivered in a potentially hazardous way (e.g. ionising radiation)?"
+     },
+     "controls_class_c_therapeutic": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Controls Class C Therapeutic",
+      "description": "Does it control/monitor or directly influence a Class C active therapeutic device?"
+     },
+     "supplies_absorbed_energy_diagnostic": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Supplies Absorbed Energy Diagnostic",
+      "description": "Does it supply energy that is absorbed by the body (diagnostic)?"
+     },
+     "images_radiopharmaceutical": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Images Radiopharmaceutical",
+      "description": "Does it image the in-vivo distribution of radiopharmaceuticals?"
+     },
+     "monitors_vital_processes": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Monitors Vital Processes",
+      "description": "Is it for direct diagnosis or monitoring of vital physiological processes?"
+     },
+     "illumination_only": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Illumination Only",
+      "description": "Is it used solely to illuminate the body with visible/near-infrared light?"
+     },
+     "vital_monitoring_immediate_danger": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vital Monitoring Immediate Danger",
+      "description": "Could variations in the monitored parameters put the patient in immediate danger?"
+     },
+     "diagnosis_immediate_danger": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diagnosis Immediate Danger",
+      "description": "Is it for diagnosis in a clinical situation where the patient is in immediate danger?"
+     },
+     "emits_ionising_radiation_diagnostic": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Emits Ionising Radiation Diagnostic",
+      "description": "Does it emit ionising radiation for diagnostic/interventional radiology?"
+     },
+     "controls_ionising_diagnostic": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Controls Ionising Diagnostic",
+      "description": "Does it control/monitor or influence an ionising-radiation diagnostic device?"
+     },
+     "administers_or_removes_substances": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Administers Or Removes Substances",
+      "description": "Does the active device administer or remove medicinal products, body liquids or substances?"
+     },
+     "administration_removal_hazardous": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Administration Removal Hazardous",
+      "description": "Is that administration/removal potentially hazardous (substance, body part, route)?"
+     },
+     "incorporates_medicinal_product": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Incorporates Medicinal Product",
+      "description": "Does it incorporate a medicinal substance with ancillary action?"
+     },
+     "medicinal_product_exempt": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Medicinal Product Exempt",
+      "description": "Is the incorporated substance exempt from licensing under the Drugs and Cosmetics Act?"
+     },
+     "contains_nonviable_human_animal_tissue": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contains Nonviable Human Animal Tissue",
+      "description": "Is it made from/incorporating non-viable animal or human cells/tissues/derivatives?"
+     },
+     "contains_microbial_recombinant_tissue": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contains Microbial Recombinant Tissue",
+      "description": "Is it made from/incorporating cells/tissues of microbial or recombinant origin?"
+     },
+     "animal_tissue_intact_skin_only": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Animal Tissue Intact Skin Only",
+      "description": "Do the non-viable animal tissues contact intact skin only?"
+     },
+     "sterilizes_or_endpoint_disinfects_devices": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sterilizes Or Endpoint Disinfects Devices",
+      "description": "Is it specifically for sterilisation or end-point disinfection of other devices?"
+     },
+     "contact_lens_care": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact Lens Care",
+      "description": "Is it for disinfecting, cleaning, rinsing or hydrating contact lenses?"
+     },
+     "pre_sterilization_disinfection": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pre Sterilization Disinfection",
+      "description": "Is it for disinfecting other devices before sterilisation/end-point disinfection?"
+     },
+     "contraceptive_or_std_prevention": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contraceptive Or Std Prevention",
+      "description": "Is it for contraception or prevention of sexually transmitted disease?"
+     },
+     "ivd_blood_tissue_donor_screening": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Blood Tissue Donor Screening",
+      "description": "Does it detect a transmissible agent to assess blood/tissue/organ suitability for transfusion/transplant?"
+     },
+     "ivd_life_threatening_high_propagation": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Life Threatening High Propagation",
+      "description": "Does it detect a transmissible agent causing life-threatening disease with high risk of propagation?"
+     },
+     "ivd_sexually_transmitted_agent": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Sexually Transmitted Agent",
+      "description": "Does it detect a sexually transmitted agent?"
+     },
+     "ivd_csf_blood_limited_propagation": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Csf Blood Limited Propagation",
+      "description": "Does it detect an infectious agent in CSF/blood with limited propagation risk?"
+     },
+     "ivd_erroneous_result_death_disability": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Erroneous Result Death Disability",
+      "description": "Could an erroneous infectious-agent result cause death or severe disability?"
+     },
+     "ivd_prenatal_immune_status": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Prenatal Immune Status",
+      "description": "Is it for prenatal screening of immune status to transmissible agents?"
+     },
+     "ivd_infective_status_life_threatening": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Infective Status Life Threatening",
+      "description": "Is it for infective/immune status where an error leads to an imminent life-threatening decision?"
+     },
+     "ivd_cancer_or_therapy_selection": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Cancer Or Therapy Selection",
+      "description": "Is it for cancer diagnosis/staging or selecting patients for selective therapy?"
+     },
+     "ivd_human_genetic_testing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Human Genetic Testing",
+      "description": "Is it for human genetic testing?"
+     },
+     "ivd_monitoring_life_threatening": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Monitoring Life Threatening",
+      "description": "Does it monitor drug/substance/biological levels where an error is immediately life-threatening?"
+     },
+     "ivd_life_threatening_infection_management": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Life Threatening Infection Management",
+      "description": "Is it for managing a life-threatening infectious disease (e.g. HIV/HCV viral load)?"
+     },
+     "ivd_congenital_foetal_screening": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Congenital Foetal Screening",
+      "description": "Is it for screening congenital disorders in the foetus?"
+     },
+     "ivd_blood_grouping_tissue_typing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Blood Grouping Tissue Typing",
+      "description": "Is it for blood grouping/tissue typing for transfusion/transplant compatibility?"
+     },
+     "ivd_abo_rh_duffy_kell_kidd_hla": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Abo Rh Duffy Kell Kidd Hla",
+      "description": "Is the grouping/typing for ABO, Rhesus, Duffy, Kell, Kidd or HLA systems?"
+     },
+     "ivd_self_testing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Self Testing",
+      "description": "Is it intended for self-testing?"
+     },
+     "ivd_self_test_noncritical_or_preliminary": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Self Test Noncritical Or Preliminary",
+      "description": "Are self-test results non-critical or preliminary (needing lab confirmation)?"
+     },
+     "ivd_near_patient_blood_gas_glucose": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Near Patient Blood Gas Glucose",
+      "description": "Is it for near-patient blood gas or blood glucose testing?"
+     },
+     "ivd_reagent_instrument_or_receptacle": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Reagent Instrument Or Receptacle",
+      "description": "Is it a general reagent/article, IVD instrument, or specimen receptacle?"
+     },
+     "ivd_control_without_assigned_value": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ivd Control Without Assigned Value",
+      "description": "Is it a control material without assigned quantitative/qualitative value?"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "device_name"
+    ],
+    "title": "AssessmentRequest"
+   },
+   "AssessmentSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "parent_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Id"
+     },
+     "revision": {
+      "type": "integer",
+      "title": "Revision"
+     },
+     "device_name": {
+      "type": "string",
+      "title": "Device Name"
+     },
+     "decision_status": {
+      "type": "string",
+      "title": "Decision Status"
+     },
+     "proposed_class": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proposed Class"
+     },
+     "confidence": {
+      "type": "number",
+      "title": "Confidence"
+     },
+     "review_status": {
+      "type": "string",
+      "title": "Review Status"
+     },
+     "final_class": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Final Class"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "parent_id",
+     "revision",
+     "device_name",
+     "decision_status",
+     "proposed_class",
+     "confidence",
+     "review_status",
+     "final_class",
+     "created_at"
+    ],
+    "title": "AssessmentSummary"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Page": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "limit": {
+      "type": "integer",
+      "title": "Limit"
+     },
+     "offset": {
+      "type": "integer",
+      "title": "Offset"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/AssessmentSummary"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "limit",
+     "offset",
+     "items"
+    ],
+    "title": "Page"
+   },
+   "ReassessRequest": {
+    "properties": {
+     "updates": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Updates",
+      "description": "Fact name -> value; null clears a fact"
+     },
+     "created_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created By"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "updates"
+    ],
+    "title": "ReassessRequest",
+    "description": "Answers to the reviewer questions (or any corrected facts), merged onto the parent request."
+   },
+   "ReviewOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "reviewer": {
+      "type": "string",
+      "title": "Reviewer"
+     },
+     "reviewer_role": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reviewer Role"
+     },
+     "decision": {
+      "type": "string",
+      "title": "Decision"
+     },
+     "final_class": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Final Class"
+     },
+     "comments": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Comments"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "reviewer",
+     "reviewer_role",
+     "decision",
+     "final_class",
+     "comments",
+     "created_at"
+    ],
+    "title": "ReviewOut"
+   },
+   "ReviewRequest": {
+    "properties": {
+     "reviewer": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 2,
+      "title": "Reviewer"
+     },
+     "reviewer_role": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reviewer Role"
+     },
+     "decision": {
+      "type": "string",
+      "enum": [
+       "ACCEPTED",
+       "MODIFIED",
+       "REJECTED",
+       "NEEDS_INFO"
+      ],
+      "title": "Decision"
+     },
+     "final_class": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Final Class"
+     },
+     "comments": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 5000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Comments"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "reviewer",
+     "decision"
+    ],
+    "title": "ReviewRequest"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

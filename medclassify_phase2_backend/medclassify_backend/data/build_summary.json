@@ -1,0 +1,28 @@
+{
+  "catalogue_entries": 3307,
+  "class_counts": {
+    "A": 1564,
+    "B": 923,
+    "C": 707,
+    "D": 111
+  },
+  "documents": 19,
+  "chunks": 1346,
+  "amendments": 8,
+  "catalogue_conflicts": 97,
+  "conflict_types": {
+    "cross-list": 70,
+    "intra-list": 27
+  },
+  "schedule_clauses": 79,
+  "schedule_changed": 2,
+  "coverage_problems": [
+    {
+      "category_page": 118,
+      "category": "Rheumatology",
+      "declared": 11,
+      "parsed": 0,
+      "status": "NOT PARSED (scanned/missing)"
+    }
+  ]
+}

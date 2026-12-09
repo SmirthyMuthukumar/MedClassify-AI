@@ -1,0 +1,25 @@
+category_page,category,declared,parsed,status
+3,Anesthesiology,115,115,ok
+11,Pain Management,69,69,ok
+17,Cardiovascular,37,37,ok
+27,Dental,89,89,ok
+38,ENT,78,78,ok
+42,Gastroenterology,163,163,ok
+52,Urology,90,90,ok
+63,General Hospital,72,72,ok
+68,Operation Theatre,27,27,ok
+70,Respiratory,71,71,ok
+75,Neurological,131,131,ok
+81,Personal Use,24,24,ok
+85,Obstetrical and Gynecological,116,116,ok
+93,Ophthalmic,144,144,ok
+102,Rehabilitation,48,48,ok
+107,Physical support,38,38,ok
+111,Interventional Radiology,71,71,ok
+118,Rheumatology,11,0,NOT PARSED (scanned/missing)
+120,Dermatology and Plastic surgery,56,56,ok
+128,Pediatrics and Neonatology,137,137,ok
+138,Oncology,78,78,ok
+146,Radiotherapy,102,102,ok
+159,Nephrology and Renal Care,39,39,ok
+163,Software,60,60,ok
