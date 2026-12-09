@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-serif: "IBM Plex Serif", ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-paper: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #14213d;
+  --color-ink-soft: #33415c;
+  --color-muted: #5b6b7f;
+  --color-line: #d5dce3;
+  --color-line-soft: #e6ebf0;
+  --color-registry: #0f766e;
+  --color-registry-dark: #0b5c56;
+  --color-registry-wash: #e3f1ef;
+
+  /* graded risk scale - carries meaning, never decoration */
+  --color-risk-a: #2f7d4f;
+  --color-risk-b: #a8741a;
+  --color-risk-c: #b9531f;
+  --color-risk-d: #8e2a2a;
+  --color-risk-a-wash: #e6f2ea;
+  --color-risk-b-wash: #f6efdf;
+  --color-risk-c-wash: #f8e9e0;
+  --color-risk-d-wash: #f5e3e3;
+  --color-abstain: #6b7685;
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); }
+  body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--color-registry); outline-offset: 2px; border-radius: 3px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+}
+
+/* Quoted regulatory text: set in serif so the law's words read differently from the system's. */
+.source-text { font-family: var(--font-serif); font-size: 0.94rem; line-height: 1.7; color: var(--color-ink-soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seal-arrive { animation: seal-in 520ms cubic-bezier(.2, .9, .3, 1.2) both; }
+  @keyframes seal-in { from { transform: scale(.82) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+}
